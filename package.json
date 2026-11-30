@@ -1,0 +1,29 @@
+{
+  "name": "sema-note-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env src/index.js",
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "asr": ".venv\\Scripts\\python.exe -m uvicorn asr_server:app --host 127.0.0.1 --port 3002",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node --env-file-if-exists=.env src/db/migrate.js",
+    "test:transcribe": "node --env-file-if-exists=.env scripts/test-transcribe.js"
+  },
+  "engines": {
+    "node": ">=20.6"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "cors": "^2.8.6",
+    "drizzle-orm": "^0.44.0",
+    "express": "^5.1.0",
+    "multer": "^2.0.2",
+    "pg": "^8.13.1",
+    "ulid": "^2.3.0"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.0"
+  }
+}
